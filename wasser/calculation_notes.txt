@@ -1,0 +1,93 @@
+GeoChemAR Wasser 7a – Berechnungsgrundlage der Schmelzsimulation
+=================================================================
+
+Ziel
+----
+Die Animation soll nicht nur „ungeordnete Teilchen“ zeigen, sondern den für Wasser
+entscheidenden Strukturwechsel: Das offene, tetraedrische Wasserstoffbrücken-Netzwerk
+von Eis Ih verliert beim Schmelzen seine langreichweitige Ordnung. Wassermoleküle
+können dadurch Bereiche besetzen, die im Eiskristall als Hohlräume/offene Kanäle
+vorliegen. Bei gleicher Masse sinkt das Volumen und die Dichte steigt.
+
+Ausgangsstruktur: Eis Ih
+------------------------
+- 100 H2O-Moleküle als endlicher Ausschnitt aus dem hexagonalen Eis-Ih-Gitter.
+- Gitterparameter: a = 4.519 Å, c = 7.357 Å.
+- Sauerstoffpositionen der P63/mmc-Zelle:
+  (1/3,2/3,0.0622), (2/3,1/3,0.5622),
+  (2/3,1/3,-0.0622), (1/3,2/3,0.4378).
+- Erster O···O-Nachbarabstand im erzeugten Cluster: 2.763–2.765 Å.
+- H-Orientierungen erfüllen für die inneren Moleküle die Bernal-Fowler-Ice-Rules:
+  tetraedrische Umgebung, zwei Donor- und zwei Akzeptorrichtungen; pro O···O-Kante
+  liegt genau ein Proton auf der Bindungsseite.
+
+Molekülmodell / Kräfte
+----------------------
+Starres H2O-Modell, TIP4P/Ice-inspiriert:
+- O–H = 0.9572 Å
+- H–O–H = 104.52°
+- virtuelle negative M-Ladungsstelle: O–M = 0.1577 Å
+- q(H) = +0.5897 e
+- q(M) = -1.1794 e
+- O–O-Lennard-Jones: sigma = 3.1668 Å, epsilon = 0.8822 kJ/mol
+
+Berechnet werden:
+1. O–O-Lennard-Jones-Kräfte (kurzreichweitige Abstoßung + Dispersion),
+2. elektrostatische H/H/M-Wechselwirkungen einschließlich Drehmomente,
+3. Langevin-Translation und -Rotation als thermische Bewegung,
+4. kristalline Nachbarschafts-Rückstellkräfte, solange die Ice-Ih-Ordnung besteht,
+5. eine Bulk-/NPT-artige Volumenbedingung, weil ein sichtbarer endlicher 100er-Cluster
+   sonst wie ein isolierter Tropfen im Vakuum unphysikalisch stark kontrahieren würde.
+
+Der Elektrostatikteil verwendet im endlichen Demonstrationscluster einen geglätteten
+8.5-Å-Cutoff und eine reduzierte Fernfeldstärke. Eine Forschungs-MD würde stattdessen
+periodische Randbedingungen plus Ewald/PME verwenden. Das Programm ist daher ein
+physikalisch parametrisiertes Unterrichtsmodell, keine zeitgetreue Produktions-MD.
+
+Schmelzvorgang
+--------------
+- Start bei -10 °C: kleine Schwingungen um die Gitterplätze, stabile Eisordnung.
+- Nach „Schmelzen“ erwärmt sich das Eis zunächst bis etwa 0 °C.
+- Während die kristalline Ordnung zerfällt, wird die Temperatur nahe 0 °C gehalten
+  (didaktische Repräsentation der Schmelz-/Latentwärmephase).
+- Danach erwärmt sich die Flüssigkeit langsam bis 4 °C.
+- Das Aufbrechen einzelner persistenter Kristallkontakte ist Arrhenius-artig
+  temperaturabhängig und für die Bildschirmdarstellung stark zeitbeschleunigt.
+- Wasserstoffbrücken verschwinden nicht einfach: Sie werden während der Bewegung
+  laufend geometrisch neu bestimmt und können brechen bzw. neu entstehen.
+
+Sichtbare Wasserstoffbrücken
+----------------------------
+Für eine ruhige, verständliche Anzeige wird ein H···O-Kontakt dargestellt, wenn
+- O···O <= 3.60 Å,
+- H···O <= 2.65 Å,
+- O–H···O >= 130°.
+Jedes Donor-H wird höchstens einer sichtbaren Brücke zugeordnet und jedes Akzeptor-O
+nimmt höchstens zwei sichtbare Brücken an. Die Wechselwirkungskräfte selbst stammen
+nicht aus diesen Linienkriterien, sondern aus dem oben beschriebenen Potential.
+
+Dichte / Volumen
+----------------
+Kalibrierte Endpunkte:
+- Eis bei 0 °C: ca. 0.9168 g/cm³
+- flüssiges Wasser bei 0 °C: 0.99984 g/cm³
+- flüssiges Wasser bei 4 °C: ca. 1.0000 g/cm³
+
+Damit hat dieselbe Masse nach dem Schmelzen nur noch rund
+0.9168 / 0.99984 = 91.69 % des Eis-Volumens, also etwa 8.3 % weniger Volumen.
+Der sichtbare Bulk-Cluster wird an genau diese Volumenänderung gekoppelt; lokale
+Molekülbewegungen und Neuordnung bleiben dabei dynamisch.
+
+Referenzen
+----------
+- Chemie-interaktiv, „Wasser – Eis schmilzt“ (visuelles/didaktisches Vorbild):
+  https://www.chemie-interaktiv.net/flash_ruffle/ff_wasser_eis_schmilzt.html
+- Ice-Ih-Struktur und Gitterparameter/Koordinaten:
+  Biophysical Journal / PMC1366762, „Why Does Insect Antifreeze Protein ...“
+- TIP4P/Ice-Parameter:
+  Journal of Chemical Physics, TIP4P/Ice force-field parameter tables.
+- Dichten von Eis und Wasser:
+  NIST, Properties of Ice and Supercooled Water; NIST ice-density determination.
+- Physikalischer Ursprung der Dichteanomalie:
+  Chemical Reviews, „How Water’s Properties Are Encoded in Its Molecular Structure
+  and Energies“ (tetraedrische H-Brückenstruktur vs. dichtere Packung).

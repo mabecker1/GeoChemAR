@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>GeoChemAR – Wasser-Ausschnitt mit Wasserstoffbrücken</title>
+<title>GeoChemAR – Wasser: Eis schmilzt</title>
 <style>
 :root{
   --ui-green:#2fac16;
@@ -114,7 +114,6 @@ html.debug-mode #status{display:block}
   font-size:13px;
   font-weight:700;
 }
-#epaControls .moleculeGroup > div{min-width:196px}
 #epaControls .toggleControl.active{
   background:var(--ui-green);
   color:#fff;
@@ -133,58 +132,6 @@ html.debug-mode #status{display:block}
   min-width:40px!important;
   padding:0 10px!important;
   font-size:17px!important;
-}
-
-
-#espLegend{
-  position:fixed;
-  top:86px;
-  right:16px;
-  z-index:19;
-  display:none;
-  align-items:flex-start;
-  gap:10px;
-  padding:10px 11px;
-  border:1px solid var(--ui-panel-border);
-  border-radius:12px;
-  background:var(--ui-panel);
-  color:var(--ui-text);
-  box-shadow:0 5px 22px rgba(0,0,0,.28);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-}
-#espLegend.visible{display:flex}
-#espLegend .legendTitle{
-  font-size:12px;
-  font-weight:700;
-  color:var(--ui-muted);
-  margin-bottom:2px;
-  white-space:nowrap;
-}
-#espLegend .legendBar{
-  width:18px;
-  height:136px;
-  border-radius:10px;
-  border:1px solid rgba(255,255,255,.22);
-  background:linear-gradient(to top,
-    #1a59f2 0%,
-    #18c9ff 24%,
-    #35d14f 50%,
-    #ffe234 76%,
-    #e53020 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
-}
-#espLegend .legendLabels{
-  height:136px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-}
-#espLegend .legendLabels span:last-child{
-  color:var(--ui-muted);
 }
 
 /* Smartphone: kompakt unten, trotzdem gut antippbar */
@@ -210,20 +157,12 @@ html.debug-mode #status{display:block}
   }
   #epaControls .overlayGroup{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(2,1fr);
     gap:6px;
   }
   #epaControls select{width:100%;min-width:0;height:42px}
   #epaControls button{height:42px;min-width:42px}
   #epaControls .toggleControl{width:100%;padding:0 8px}
-  #espLegend{
-    top:12px;
-    left:max(8px,env(safe-area-inset-left));
-    right:auto;
-    padding:9px 10px;
-  }
-  #espLegend .legendBar{height:116px}
-  #espLegend .legendLabels{height:116px;font-size:11px}
   #error{
     bottom:154px;
     left:max(8px,env(safe-area-inset-left));
@@ -236,6 +175,28 @@ html.debug-mode #status{display:block}
   #epaControls .toggleControl{font-size:12px}
   #epaControls{gap:6px;padding:7px}
 }
+
+#meltButton{background:var(--ui-green)!important;color:#fff!important;border-color:var(--ui-green)!important;}
+#meltButton:hover:not(:disabled){background:var(--ui-green-dark)!important;border-color:var(--ui-green-dark)!important;}
+#densityPanel{
+  position:fixed;left:12px;bottom:12px;z-index:19;width:min(350px,calc(100vw - 24px));
+  padding:12px 14px;border:1px solid var(--ui-panel-border);border-radius:14px;
+  background:var(--ui-panel);color:var(--ui-text);box-shadow:0 5px 22px rgba(0,0,0,.28);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none;
+}
+.densityTitle,.densityRow{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.densityTitle{font-size:15px;font-weight:800;margin-bottom:8px;}
+.densityTitle span:last-child{font-size:13px;color:var(--ui-muted);font-variant-numeric:tabular-nums;}
+.densityRow{font-size:13px;margin-top:6px}.densityRow strong{font-variant-numeric:tabular-nums;}
+.densityRow.small{font-size:11px;color:var(--ui-muted)}
+.densityTrack{height:10px;margin-top:7px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;}
+#densityFill{height:100%;width:15%;border-radius:inherit;background:var(--ui-green);transition:width .18s linear;}
+.densityReason{margin-top:9px;font-size:11px;line-height:1.35;color:var(--ui-muted);}
+@media (max-width:760px){
+  #densityPanel{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:174px;width:auto;padding:10px 12px;}
+  .densityReason{font-size:10.5px;}
+}
+
 </style>
 </head>
 <body>
@@ -244,34 +205,36 @@ html.debug-mode #status{display:block}
 <canvas id="recoveryCanvas" width="320" height="320"></canvas>
 <canvas id="flowCanvas" width="320" height="240"></canvas>
 <canvas id="threeCanvas" width="640" height="480"></canvas>
-<div id="status">Wasser-Version 4 wird geladen …</div>
+<div id="status">AprilTag wird geladen …</div>
 <div id="epaControls" aria-label="Wasser-Werkzeuge">
-  <div class="controlGroup moleculeGroup">
-    <label>Wasser</label>
-    <div style="height:40px;display:flex;align-items:center;padding:0 12px;border:1px solid rgba(255,255,255,.23);border-radius:10px;background:#fff;color:#1f2937;font-size:14px;font-weight:700;white-space:nowrap;">
-      (H₂O)₁₀₀ – Wasser-Ausschnitt
-    </div>
+  <div class="controlGroup overlayGroup" aria-label="Darstellung und Schmelzen">
+    <button id="surfaceToggle" class="toggleControl" type="button" aria-pressed="false">Oberfläche</button>
+    <button id="hbondToggle" class="toggleControl active" type="button" aria-pressed="true">Wasserstoffbrücken</button>
+    <button id="meltButton" class="toggleControl meltControl" type="button">Schmelzen</button>
+    <button id="resetButton" class="toggleControl" type="button">Zurücksetzen</button>
   </div>
-  <div class="controlGroup overlayGroup" aria-label="Overlays">
-    <button id="espToggle" class="toggleControl" type="button" aria-pressed="false" title="Wasserstoffbrücken ein- oder ausblenden">Wasserstoffbrücken</button>
-    <button id="surfaceToggle" class="toggleControl" type="button" aria-pressed="false" title="Ladungscodierte Oberfläche ein- oder ausblenden">Ladungsoberfläche</button>
-  </div>
-  <div class="controlGroup zoomGroup" aria-label="Molekül-Zoom">
+  <div class="controlGroup zoomGroup" aria-label="Kristall-Zoom">
     <button id="zoomOut" type="button" aria-label="Verkleinern">−</button>
     <span id="zoomValue">100 %</span>
     <button id="zoomIn" type="button" aria-label="Vergrößern">+</button>
     <button id="zoomReset" type="button" aria-label="Zoom zurücksetzen" title="Zoom zurücksetzen">↺</button>
   </div>
 </div>
-
+<div id="densityPanel" aria-live="polite">
+  <div class="densityTitle"><span id="phaseValue">Eis</span><span id="temperatureValue">−10,0 °C</span></div>
+  <div class="densityRow"><span>Dichte</span><strong id="densityValue">0,917 g/cm³</strong></div>
+  <div class="densityTrack"><div id="densityFill"></div></div>
+  <div class="densityRow small"><span>Volumen bei gleicher Masse</span><strong id="volumeValue">100,0 %</strong></div>
+  <div class="densityReason" id="densityReason">Offenes tetraedrisches H-Brücken-Netzwerk: Hohlräume im Eiskristall.</div>
+</div>
 <div id="error"></div>
 <script type="module">
 import * as THREE from "../libs/three.module.min.js";
 import * as Comlink from "https://unpkg.com/comlink/dist/esm/comlink.mjs";
-import { DEFAULT_MOLECULE, MOLECULES, getMoleculeData } from "./moleculeData.js";
-import { buildMolecule, createHydrogenBondOverlay, createSimpleSurfaceOverlay, disposeMolecule, disposeObject3D } from "./moleculeBuilder.js";
+import { WaterSimulation } from "./waterPhysics.js";
+import { WaterRenderer } from "./waterRenderer.js";
 
-const VERSION="WATER-6a pro-Molekül-ESP + Randfilter für H-Brücken / Core EPA-6a";
+const VERSION="Wasser-7a Schmelzsimulation / Core 5c-19";
 const WIDTH=640, HEIGHT=480;
 const TAG_SIZE=0.0395, CUBE_SIZE=0.045, HALF_CUBE=CUBE_SIZE/2;
 const MAX_PREDICTION_TIME_MS=240, MAX_HOLD_TIME_MS=450;
@@ -458,13 +421,20 @@ const status=document.getElementById("status");
 const DEBUG_MODE=new URLSearchParams(window.location.search).get("debug")==="1";
 if(DEBUG_MODE)document.documentElement.classList.add("debug-mode");
 const errorBox=document.getElementById("error");
-const espToggleButton=document.getElementById("espToggle");
 const surfaceToggleButton=document.getElementById("surfaceToggle");
-const espLegend=document.getElementById("espLegend");
+const hbondToggleButton=document.getElementById("hbondToggle");
+const meltButton=document.getElementById("meltButton");
+const resetButton=document.getElementById("resetButton");
 const zoomOutButton=document.getElementById("zoomOut");
 const zoomInButton=document.getElementById("zoomIn");
 const zoomResetButton=document.getElementById("zoomReset");
 const zoomValue=document.getElementById("zoomValue");
+const phaseValue=document.getElementById("phaseValue");
+const temperatureValue=document.getElementById("temperatureValue");
+const densityValue=document.getElementById("densityValue");
+const densityFill=document.getElementById("densityFill");
+const volumeValue=document.getElementById("volumeValue");
+const densityReason=document.getElementById("densityReason");
 
 let apriltag=null, detectorReady=false, cameraReady=false, detectionRunning=false;
 let detectionCounter=0,detectionFPS=0,detectionFpsStart=performance.now();
@@ -545,10 +515,8 @@ for(let id=0;id<=5;id++){
 }
 
 /* =====================================================
-   Wasser-Fachinhalt – getrennt vom Tracking-Core
+   WASSER-FACHINHALT – bewusst getrennt vom Tracking-Core
    ===================================================== */
-
-let selectedMolecule=getMoleculeData(DEFAULT_MOLECULE);
 
 const trackedCubeRoot=new THREE.Group();
 const contentRoot=new THREE.Group();
@@ -556,147 +524,81 @@ trackedCubeRoot.add(contentRoot);
 trackedCubeRoot.visible=false;
 scene.add(trackedCubeRoot);
 
-let currentMoleculeObject=null;
-let currentEspSurface=null;
-let currentClusterSurface=null;
-let espVisible=false;
+const waterSimulation=new WaterSimulation();
+const waterView=new WaterRenderer();
+contentRoot.add(waterView.group);
+
+let moleculeZoom=1.0;
 let surfaceVisible=false;
-let moleculeZoom=selectedMolecule.zoom.default;
+let hbondVisible=true;
+const ZOOM_MIN=0.60,ZOOM_MAX=1.55,ZOOM_STEP=0.10;
 
-function clampZoom(value){
-  return THREE.MathUtils.clamp(value,selectedMolecule.zoom.min,selectedMolecule.zoom.max);
-}
-
+function clampZoom(value){return THREE.MathUtils.clamp(value,ZOOM_MIN,ZOOM_MAX);}
 function applyMoleculeZoom(value){
   moleculeZoom=clampZoom(value);
   contentRoot.scale.setScalar(moleculeZoom);
   zoomValue.textContent=`${Math.round(moleculeZoom*100)} %`;
-  zoomOutButton.disabled=moleculeZoom<=selectedMolecule.zoom.min+1e-9;
-  zoomInButton.disabled=moleculeZoom>=selectedMolecule.zoom.max-1e-9;
+  zoomOutButton.disabled=moleculeZoom<=ZOOM_MIN+1e-9;
+  zoomInButton.disabled=moleculeZoom>=ZOOM_MAX-1e-9;
 }
-
-function applyMoleculeSurfaceView(enabled){
-  if(!currentMoleculeObject)return;
-
-  currentMoleculeObject.traverse(obj=>{
-    if(!obj.material)return;
-
-    const materials=Array.isArray(obj.material)?obj.material:[obj.material];
-
-    for(const material of materials){
-      if(!material)continue;
-
-      if(enabled){
-        material.transparent=false;
-
-        if(obj.userData?.kind==="bond"){
-          material.opacity=1.0;
-        }else if(obj.userData?.kind==="atom"){
-          material.opacity=1.0;
-        }else{
-          material.opacity=1.0;
-        }
-
-        material.depthWrite=true;
-      }else{
-        material.transparent=false;
-        material.opacity=1.0;
-        material.depthWrite=true;
-      }
-
-      material.needsUpdate=true;
-    }
-  });
-}
-
-async function setEspVisible(visible){
-  espVisible=!!visible;
-  espToggleButton.classList.toggle("active",espVisible);
-  espToggleButton.setAttribute("aria-pressed",espVisible?"true":"false");
-  if(espLegend)espLegend.classList.toggle("visible",espVisible);
-
-  if(!espVisible){
-    if(currentEspSurface)currentEspSurface.visible=false;
-    applyMoleculeSurfaceView(false);
-    return;
-  }
-
-  if(!currentEspSurface){
-    espToggleButton.disabled=true;
-    const oldText=espToggleButton.textContent;
-    espToggleButton.textContent="Lädt …";
-    try{
-      currentEspSurface=await createHydrogenBondOverlay(selectedMolecule);
-      contentRoot.add(currentEspSurface);
-    }finally{
-      espToggleButton.disabled=false;
-      espToggleButton.textContent=oldText;
-    }
-  }
-  currentEspSurface.visible=true;
-  applyMoleculeSurfaceView(true);
-}
-
-async function setSurfaceVisible(visible){
-  surfaceVisible=!!visible;
+function updateWaterToggleUI(){
   surfaceToggleButton.classList.toggle("active",surfaceVisible);
   surfaceToggleButton.setAttribute("aria-pressed",surfaceVisible?"true":"false");
-
-  if(!surfaceVisible){
-    if(currentClusterSurface) currentClusterSurface.visible=false;
-    return;
+  hbondToggleButton.classList.toggle("active",hbondVisible);
+  hbondToggleButton.setAttribute("aria-pressed",hbondVisible?"true":"false");
+}
+function formatSignedTemp(c){
+  const n=Math.abs(c)<0.05?0:c;
+  return `${n<0?"−":""}${Math.abs(n).toFixed(1).replace(".",",")} °C`;
+}
+function updateWaterPanel(){
+  const m=waterSimulation.getMetrics();
+  phaseValue.textContent=m.phase;
+  temperatureValue.textContent=formatSignedTemp(m.temperatureC);
+  densityValue.textContent=`${m.density.toFixed(3).replace(".",",")} g/cm³`;
+  const densityNorm=THREE.MathUtils.clamp((m.density-0.90)/(1.01-0.90),0,1);
+  densityFill.style.width=`${(100*densityNorm).toFixed(1)}%`;
+  const volumePct=100*0.9168/m.density;
+  volumeValue.textContent=`${volumePct.toFixed(1).replace(".",",")} %`;
+  if(m.meltFraction<0.12){
+    densityReason.textContent="Offenes tetraedrisches H-Brücken-Netzwerk: Hohlräume im Eiskristall.";
+  }else if(m.meltFraction<0.88){
+    densityReason.textContent="Die langreichweitige Eisordnung bricht zusammen. Moleküle rücken in bisherige Hohlräume; H-Brücken lösen sich und bilden sich neu.";
+  }else{
+    densityReason.textContent="Flüssig: kurzlebige H-Brücken bleiben erhalten, aber die offene Kristallordnung fehlt – gleiche Masse benötigt rund 8,3 % weniger Volumen.";
   }
-
-  if(!currentClusterSurface){
-    surfaceToggleButton.disabled=true;
-    const oldText=surfaceToggleButton.textContent;
-    surfaceToggleButton.textContent="Lädt …";
-    try{
-      currentClusterSurface=await createSimpleSurfaceOverlay(selectedMolecule);
-      contentRoot.add(currentClusterSurface);
-    }finally{
-      surfaceToggleButton.disabled=false;
-      surfaceToggleButton.textContent=oldText;
-    }
-  }
-
-  currentClusterSurface.visible=true;
+  meltButton.textContent=waterSimulation.completed?"Erneut starten":(waterSimulation.melting?"Schmelzen läuft …":"Schmelzen");
+  meltButton.disabled=waterSimulation.melting&&!waterSimulation.completed;
+  meltButton.classList.toggle("active",waterSimulation.melting&&!waterSimulation.completed);
 }
 
-function showMolecule(resetZoom=true){
-  if(currentMoleculeObject){
-    contentRoot.remove(currentMoleculeObject);
-    disposeMolecule(currentMoleculeObject);
-    currentMoleculeObject=null;
-  }
-  if(currentEspSurface){
-    contentRoot.remove(currentEspSurface);
-    disposeObject3D(currentEspSurface);
-    currentEspSurface=null;
-  }
-  if(currentClusterSurface){
-    contentRoot.remove(currentClusterSurface);
-    disposeObject3D(currentClusterSurface);
-    currentClusterSurface=null;
-  }
+surfaceToggleButton.addEventListener("click",()=>{
+  surfaceVisible=!surfaceVisible;waterView.setSurfaceVisible(surfaceVisible);updateWaterToggleUI();
+});
+hbondToggleButton.addEventListener("click",()=>{
+  hbondVisible=!hbondVisible;waterView.setHydrogenBondsVisible(hbondVisible);updateWaterToggleUI();
+});
+meltButton.addEventListener("click",()=>{
+  if(waterSimulation.completed)waterSimulation.reset();else waterSimulation.startMelting();
+  waterView.update(waterSimulation);updateWaterPanel();
+});
+resetButton.addEventListener("click",()=>{waterSimulation.reset();waterView.update(waterSimulation);updateWaterPanel();});
+zoomOutButton.addEventListener("click",()=>applyMoleculeZoom(moleculeZoom-ZOOM_STEP));
+zoomInButton.addEventListener("click",()=>applyMoleculeZoom(moleculeZoom+ZOOM_STEP));
+zoomResetButton.addEventListener("click",()=>applyMoleculeZoom(1.0));
 
-  currentMoleculeObject=buildMolecule(selectedMolecule);
-  contentRoot.add(currentMoleculeObject);
-  applyMoleculeSurfaceView(false);
-
-  if(resetZoom)moleculeZoom=selectedMolecule.zoom.default;
-  applyMoleculeZoom(moleculeZoom);
-  void setEspVisible(espVisible);
-  void setSurfaceVisible(surfaceVisible);
+function updateWaterSystem(now){
+  waterSimulation.update(now);
+  waterView.update(waterSimulation);
+  updateWaterPanel();
 }
 
-zoomOutButton.addEventListener("click",()=>applyMoleculeZoom(moleculeZoom-selectedMolecule.zoom.step));
-zoomInButton.addEventListener("click",()=>applyMoleculeZoom(moleculeZoom+selectedMolecule.zoom.step));
-zoomResetButton.addEventListener("click",()=>applyMoleculeZoom(selectedMolecule.zoom.default));
-espToggleButton.addEventListener("click",()=>{ void setEspVisible(!espVisible); });
-surfaceToggleButton.addEventListener("click",()=>{ void setSurfaceVisible(!surfaceVisible); });
-
-showMolecule(true);
+applyMoleculeZoom(1.0);
+waterView.setSurfaceVisible(false);
+waterView.setHydrogenBondsVisible(true);
+waterView.update(waterSimulation);
+updateWaterToggleUI();
+updateWaterPanel();
 
 const basisChange=new THREE.Matrix4().set(1,0,0,0, 0,-1,0,0, 0,0,-1,0, 0,0,0,1);
 function convertAprilPose(pose){
@@ -2502,7 +2404,7 @@ function updateStatus(now){
     `\nBusy übersprungen: ${skippedBecauseBusy}`+
     `\nVideo-Frames verpasst: ${skippedPresentedFrames}`;
 }
-function animate(now){requestAnimationFrame(animate);updateRenderedPose(now);updateStatus(now);renderer.render(scene,camera);}
+function animate(now){requestAnimationFrame(animate);updateRenderedPose(now);updateWaterSystem(now);updateStatus(now);renderer.render(scene,camera);}
 function showError(e){console.error(e);errorBox.style.display="block";errorBox.textContent="FEHLER:\n"+(e?.stack||String(e));}
 async function start(){try{status.textContent="AprilTag wird geladen …";await initializeAprilTag();status.textContent="AprilTag bereit ✓\nKamera wird gestartet …";await startCamera();startVideoProcessing();requestAnimationFrame(animate);}catch(e){showError(e);}}
 start();
