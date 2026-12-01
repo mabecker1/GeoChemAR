@@ -1,4 +1,4 @@
-GeoChemAR Wasser 7a – Berechnungsgrundlage der Schmelzsimulation
+GeoChemAR Wasser 7b – Berechnungsgrundlage der Schmelzsimulation
 =================================================================
 
 Ziel
@@ -91,3 +91,14 @@ Referenzen
 - Physikalischer Ursprung der Dichteanomalie:
   Chemical Reviews, „How Water’s Properties Are Encoded in Its Molecular Structure
   and Energies“ (tetraedrische H-Brückenstruktur vs. dichtere Packung).
+
+
+Darstellungsanpassung 7b
+------------------------
+- H2O-Ball-and-Stick jetzt mit exakt den bereits in GeoChemAR verwendeten Wasser-Proportionen:
+  Referenz bei 0.033 scene/A: O-Radius 0.0100, H-Radius 0.0070, Bindungsradius 0.0020.
+- Farben/Materialien und Geometrieauflösung wie im GeoChemAR-Ablenkungsversuch-Wassermodell.
+- Bindungszylinder werden an den Atomoberflächen gekürzt.
+- Rendermaßstab des gesamten Kristalls von 0.00345 auf 0.00540 scene/A erhöht.
+- Standardzoom von 100 % auf 120 % erhöht; Reset stellt 120 % wieder her.
+- Die physikalische Schmelzsimulation, Kräfte, Dichtekopplung und Ice-Ih-Geometrie bleiben unverändert.

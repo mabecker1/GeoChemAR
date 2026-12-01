@@ -1,16 +1,24 @@
 import * as THREE from "../libs/three.module.min.js";
 import { WATER_COUNT, OH_A, HOH_DEG, OM_A, Q_H, Q_M } from "./waterPhysics.js";
 
-export const ANGSTROM_TO_SCENE = 0.00345;
+// Sichtmaßstab des alten GeoChemAR-Wasserprogramms wiederhergestellt:
+// deutlich größere Startdarstellung des 100-Molekül-Clusters.
+export const ANGSTROM_TO_SCENE = 0.00540;
 const HALF_ANGLE=THREE.MathUtils.degToRad(HOH_DEG/2);
 const LOCAL_H1=new THREE.Vector3(Math.sin(HALF_ANGLE)*OH_A,Math.cos(HALF_ANGLE)*OH_A,0);
 const LOCAL_H2=new THREE.Vector3(-Math.sin(HALF_ANGLE)*OH_A,Math.cos(HALF_ANGLE)*OH_A,0);
 const LOCAL_M=new THREE.Vector3(0,OM_A,0);
 const Y_AXIS=new THREE.Vector3(0,1,0);
 
-const O_RADIUS=0.00118;
-const H_RADIUS=0.00078;
-const BOND_RADIUS=0.00023;
+// Exakt dieselben Ball-and-Stick-Proportionen wie im bereits verwendeten
+// GeoChemAR-Wassermodell (Ablenkungsversuch/EN-Wasser):
+// ANGSTROM_TO_SCENE=0.033 -> O=0.0100, H=0.0070, Bindung=0.0020.
+// Hier proportional auf den Clustermaßstab skaliert.
+const REFERENCE_ANGSTROM_TO_SCENE=0.033;
+const STYLE_SCALE=ANGSTROM_TO_SCENE/REFERENCE_ANGSTROM_TO_SCENE;
+const O_RADIUS=0.0100*STYLE_SCALE;
+const H_RADIUS=0.0070*STYLE_SCALE;
+const BOND_RADIUS=0.0020*STYLE_SCALE;
 const HB_DASHES=5;
 const MAX_HBONDS=WATER_COUNT*2;
 
@@ -25,6 +33,9 @@ const _s=new THREE.Vector3();
 const _unitScale=new THREE.Vector3(1,1,1);
 const _h1=new THREE.Vector3();
 const _h2=new THREE.Vector3();
+const _trimA=new THREE.Vector3();
+const _trimB=new THREE.Vector3();
+const _trimSegment=new THREE.Vector3();
 
 function coloredEspSurfaceGeometry(){
   const g=new THREE.SphereGeometry(1,28,20);
@@ -61,14 +72,24 @@ function coloredEspSurfaceGeometry(){
   return g;
 }
 
-function setCylinderMatrix(mesh,index,a,b){
+function setTrimmedCylinderMatrix(mesh,index,a,b,startRadius,endRadius){
+  // Wie im etablierten GeoChemAR-Wassermodell: die Stäbe beginnen/enden
+  // exakt an den Kugeloberflächen statt durch O/H hindurchzulaufen.
   const delta=_p.copy(b).sub(a);
-  const len=delta.length();
+  const fullLen=delta.length();
+  if(fullLen<1e-8){
+    _m.makeScale(0,0,0);mesh.setMatrixAt(index,_m);return;
+  }
+  const dir=_p3.copy(delta).multiplyScalar(1/fullLen);
+  const ta=_trimA.copy(a).addScaledVector(dir,startRadius);
+  const tb=_trimB.copy(b).addScaledVector(dir,-endRadius);
+  const segment=_trimSegment.copy(tb).sub(ta);
+  const len=segment.length();
   if(len<1e-8){
     _m.makeScale(0,0,0);mesh.setMatrixAt(index,_m);return;
   }
-  _q.setFromUnitVectors(Y_AXIS,delta.clone().normalize());
-  _p2.copy(a).add(b).multiplyScalar(0.5);
+  _q.setFromUnitVectors(Y_AXIS,segment.clone().normalize());
+  _p2.copy(ta).add(tb).multiplyScalar(0.5);
   _s.set(1,len,1);
   _m.compose(_p2,_q,_s);
   mesh.setMatrixAt(index,_m);
@@ -79,13 +100,15 @@ export class WaterRenderer{
     this.group=new THREE.Group();
     this.group.name="water-ice-system";
 
-    const matO=new THREE.MeshStandardMaterial({color:0xd93636,roughness:0.60,metalness:0});
-    const matH=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.46,metalness:0});
-    const matBond=new THREE.MeshStandardMaterial({color:0xb8bec7,roughness:0.65,metalness:0});
+    // Material, Farben und Kugel-/Stabauflösung exakt aus dem bereits
+    // verwendeten GeoChemAR-Wassermodell.
+    const matO=new THREE.MeshStandardMaterial({color:0xd93636,roughness:0.58,metalness:0});
+    const matH=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.48,metalness:0});
+    const matBond=new THREE.MeshStandardMaterial({color:0xb8bec7,roughness:0.62,metalness:0});
 
-    this.oxygen=new THREE.InstancedMesh(new THREE.SphereGeometry(O_RADIUS,28,20),matO,WATER_COUNT);
-    this.hydrogen=new THREE.InstancedMesh(new THREE.SphereGeometry(H_RADIUS,24,16),matH,WATER_COUNT*2);
-    this.bonds=new THREE.InstancedMesh(new THREE.CylinderGeometry(BOND_RADIUS,BOND_RADIUS,1,16,1,false),matBond,WATER_COUNT*2);
+    this.oxygen=new THREE.InstancedMesh(new THREE.SphereGeometry(O_RADIUS,36,26),matO,WATER_COUNT);
+    this.hydrogen=new THREE.InstancedMesh(new THREE.SphereGeometry(H_RADIUS,28,20),matH,WATER_COUNT*2);
+    this.bonds=new THREE.InstancedMesh(new THREE.CylinderGeometry(BOND_RADIUS,BOND_RADIUS,1,22,1,false),matBond,WATER_COUNT*2);
     this.oxygen.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.hydrogen.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.bonds.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -131,8 +154,8 @@ export class WaterRenderer{
 
       _m.compose(_h1,_identityQ,_unitScale);this.hydrogen.setMatrixAt(2*i,_m);
       _m.compose(_h2,_identityQ,_unitScale);this.hydrogen.setMatrixAt(2*i+1,_m);
-      setCylinderMatrix(this.bonds,2*i,oScene,_h1);
-      setCylinderMatrix(this.bonds,2*i+1,oScene,_h2);
+      setTrimmedCylinderMatrix(this.bonds,2*i,oScene,_h1,O_RADIUS,H_RADIUS);
+      setTrimmedCylinderMatrix(this.bonds,2*i+1,oScene,_h2,O_RADIUS,H_RADIUS);
 
       _s.set(scale,scale,scale);
       _m.compose(oScene,q,_s);

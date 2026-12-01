@@ -9,7 +9,7 @@ import {
 } from "./iceData.js";
 
 /*
-  GeoChemAR Wasser 7a – beschleunigte, didaktische Molekulardynamik
+  GeoChemAR Wasser 7b – beschleunigte, didaktische Molekulardynamik
 
   Molekülmodell / Paarwechselwirkung:
   - starres H2O: r(O–H)=0.9572 Å, Winkel H–O–H=104.52°

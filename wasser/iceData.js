@@ -1,4 +1,4 @@
-// GeoChemAR Wasser 7a – Ice-Ih seed
+// GeoChemAR Wasser 7b – Ice-Ih seed
 // O positions: hexagonal ice Ih, a=4.519 Å, c=7.357 Å, zO=0.0622.
 // H orientations are a finite-cluster Bernal–Fowler-compatible donor assignment:
 // interior oxygens donate along two of their four tetrahedral O···O edges.

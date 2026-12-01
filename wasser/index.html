@@ -528,10 +528,11 @@ const waterSimulation=new WaterSimulation();
 const waterView=new WaterRenderer();
 contentRoot.add(waterView.group);
 
-let moleculeZoom=1.0;
+const DEFAULT_MOLECULE_ZOOM=1.20;
+let moleculeZoom=DEFAULT_MOLECULE_ZOOM;
 let surfaceVisible=false;
 let hbondVisible=true;
-const ZOOM_MIN=0.60,ZOOM_MAX=1.55,ZOOM_STEP=0.10;
+const ZOOM_MIN=0.70,ZOOM_MAX=1.75,ZOOM_STEP=0.10;
 
 function clampZoom(value){return THREE.MathUtils.clamp(value,ZOOM_MIN,ZOOM_MAX);}
 function applyMoleculeZoom(value){
@@ -585,7 +586,7 @@ meltButton.addEventListener("click",()=>{
 resetButton.addEventListener("click",()=>{waterSimulation.reset();waterView.update(waterSimulation);updateWaterPanel();});
 zoomOutButton.addEventListener("click",()=>applyMoleculeZoom(moleculeZoom-ZOOM_STEP));
 zoomInButton.addEventListener("click",()=>applyMoleculeZoom(moleculeZoom+ZOOM_STEP));
-zoomResetButton.addEventListener("click",()=>applyMoleculeZoom(1.0));
+zoomResetButton.addEventListener("click",()=>applyMoleculeZoom(DEFAULT_MOLECULE_ZOOM));
 
 function updateWaterSystem(now){
   waterSimulation.update(now);
@@ -593,7 +594,7 @@ function updateWaterSystem(now){
   updateWaterPanel();
 }
 
-applyMoleculeZoom(1.0);
+applyMoleculeZoom(DEFAULT_MOLECULE_ZOOM);
 waterView.setSurfaceVisible(false);
 waterView.setHydrogenBondsVisible(true);
 waterView.update(waterSimulation);
