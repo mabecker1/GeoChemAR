@@ -1,0 +1,41 @@
+SIEDETEMPERATUR – Rechenmodell und Prüfungen
+
+1. Referenz und Stoffdaten
+https://www.lern-chemie.de/sim/sim-zwischenmolekulare-wechselwirkungen.html
+Die öffentlich zugängliche Beschreibung wurde gelesen: feste Phase als vereinfachtes Gitter, kalibrierte Kräfte, überhöhte Schwerkraft, gasförmige Teilchenabstände stark verkleinert, stärkste Wechselwirkung zwischen benachbarten Molekülen; rot negatives und blau positives Oberflächenpotential. Der vollständige JavaScript-Quellcode der Website konnte hier nicht heruntergeladen werden (Netzwerkzugriff auf Rohdateien nicht verfügbar). Keine Kopie des Quellcodes; eigenständige Implementierung. Die Referenz verwendet Ethan, Methanal, Methanol und Methansäure, nicht die hier gewählten vier Stoffe.
+
+Normaldruck (ca. 1013 hPa), Temperaturen in °C:
+Ethan       Schmelzen -182.8   Sieden -88.6
+Ethanol     Schmelzen -114.1   Sieden 78.35
+Ethanal     Schmelzen -123.5   Sieden 20.85
+Ethansäure  Schmelzen 16.45    Sieden 118.05
+Quellen: NIST Chemistry WebBook, SRD 69:
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&Mask=4
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C75070&Mask=4
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C64197&Mask=4
+Ethanal Schmelzpunkt: https://echa.europa.eu/documents/10162/0dae8db6-8f8c-428d-b591-7e5f04fc6b08
+Die Phasen werden bei den tabellierten Grenzwerten umgestellt und die Bewegungsparameter über mehrere Sekunden geglättet. Die Temperatur wird nicht aus der kinetischen Energie rückgerechnet. Das Modell zeigt Normaldruck-Phasen, keine isochore Simulation eines echten verschlossenen starren Gefäßes: in einem solchen wäre der Druck variabel und der Phasenverlauf von der Füllmenge abhängig. Die Würfel dienen als geschlossene sichtbare Grenzen für die Teilchenzahl. Schwerkraft und Volumenverhältnisse sind didaktisch skaliert; keine maßstabsgetreue Dichte.
+
+2. Geometrie, Oberfläche und Ladungen
+RDKit ETKDG-Einbettung, MMFF94-Geometrieoptimierung. Atomzentrierte MMFF94-Partialladungen, für Ethanol/Ethanal/Ethansäure gemeinsam skaliert auf 1.69/2.69/1.74 D (approximative Gasphasendipole). Ethan: symmetrisches unpolares Modell. Gesamtladung 0. Die sichtbare Fläche ist eine berechnete promolekulare Näherung der Elektronendichte: Summe normierter radialer Slater-artiger Atomdichten, inklusive Kernbeitrag für C und O; Isowert 0.024 e/Å³ (~0.00356 e/bohr³). Kein RHF-/DFT-Wellenfunktionsresultat. Die ESP-Farben beruhen auf Summe q_i/r_i und gemeinsamer symmetrischer Skala ±0.115 e/Å; keine molekülspezifische willkürliche Farbskala. Geschlossene triangulierte Flächen mit geglätteten Normalen, vollkommen opak. Die Geometrie der Moleküle bleibt beim Erhitzen unverändert.
+
+3. Dynamik und Wechselwirkungen
+Je Raum 20 starre Moleküle. Gedämpfte stochastische Translations- und Rotationsintegration, Zeitschritt 0.025 in Modellzeit; Geschwindigkeitsamplitude skaliert u.a. mit sqrt(T_kelvin/M). Berechnete atomzentrierte, weich regularisierte elektrostatische Kraft, atomare kurzreichweitige Abstoßung, kalibrierte zentrale Kohäsion/Dispersion, Drehmomente der atomaren Kräfte, gerichtete H-Brücken-Steuerung. Keine publizierte vollständige OPLS-AA-MD, keine physikalisch absoluten Zeitskalen und keine aus dem Kraftfeld vorhergesagten Phasengrenzen. Feste Phase: vereinfachte Gitterplätze, Schwingungen und Orientierungsrückstellung. Flüssig: keine Platzbindung, Reibung, Bewegung, lokale Anziehung, überhöhte Schwerkraft. Gas: keine Platzbindung, geringe Kohäsion, thermische Bewegung und Reflexion an sechs Wänden. Die genaue Oberflächenkonvexhülle wird bei jeder Wandprüfung rotiert und ausgewertet.
+
+Dipol-Dipol-Linien: O eines Akzeptors zu positivem C der Nachbarmoleküle; bei Ethanal ausschließlich Carbonyl-O...Carbonyl-C. 2.55–3.70 Å, Richtungs- und Stärkeprüfung, zusätzlich negative regularisierte elektrostat. Paarenergie. Wasserstoffbrücken: echtes O-H...O, H...O 1.35–2.65 Å, Winkel O-H...O > 139.5° und Kontaktstärkeschwelle; jeder Donor höchstens ein Kontakt, Akzeptor höchstens zwei. Pro Paar Vorrang der stärksten Wasserstoffbrücke vor Dipol-Dipol, mit Ausnahme der zwei reziproken Brücken eines Säuredimers. Keine Linien im festen Zustand oder für Ethan. London-Dispersion wirkt als Näherung in der Dynamik, wird auf Wunsch nicht gezeichnet.
+
+4. Ethansäure-Dimere
+Optimierung einer zyklischen, antiparallelen Dimergeometrie mit zwei reziproken H...O-Abständen von 1.80 Å unter Berücksichtigung der Abstände aller Atome. Moleküle behalten ihre Identität und Masse; Paarbindung wird durch relaxierende Lage-/Rotationskopplung modelliert. Im Dampf wird die Zielanzahl assoziierter Moleküle aus van't Hoff und Massenwirkungsgesetz für 2 M <=> D bestimmt: Delta H = -64.433 kJ/mol, Delta S = -153.13 J/(mol K), auf 1 atm normiert. K=exp(-Delta H/(RT)+Delta S/R); Monomer-Molenbruch x löst x+K*x^2=1; Anteil der Monomereinheiten in Dimeren 2*(1-x)/(2-x). Ergebnis ~74.7 % bei 120 °C, ~18.9 % bei 200 °C. Zielwerte werden auf 20 Moleküle gerundet. Endliche Teilchenzahl und Begegnungsdynamik führen zu Schwankungen; keine exakte Flüssigkeits-Dimerstatistik. Quelle: "Dimerization of Acetic Acid in the Gas Phase—NMR Experiments and Quantum-Chemical Calculations", Molecules 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7248931/.
+
+5. Prüfungen
+- JS-Syntaxcheck mit Node.
+- Meshprüfung: alle Kanten genau zweimal enthalten, Gesamtladungen neutral, korrekte Donor-/Akzeptorzuordnung, zwei Dimer-H...O-Abstände 1.8 Å.
+- Numerischer Erwärmungs- und Abkühltest in 10-°C-Schritten von -200 bis +200 und zurück; 12 Integrationsschritte pro Stufe, 4 Räume, je 20 Moleküle. Kontrolle der Phasen, aller Koordinaten, Konvexhüllen-Wandgrenzen, Linienarten und Kontaktabstände. Keine Fehler.
+- Chromium-Browsertest mit Software-3D-Fallback; Screenshots bei -200, 30, 120 °C, keine Seitenfehler. Hardware-WebGL2 war in dieser Testumgebung nicht verfügbar; Pfad wurde syntaktisch geprüft, aber nicht visuell verifiziert. Kein externes JS, kein CDN, keine Kamera erforderlich. Lokale Datei oder statisches Webhosting.
+
+6. AR-Portierung 1a
+Die Teilchensimulation wurde unverändert aus der Standalone-Version übernommen (nur DOM-Anbindung ausgelagert). Tracking aus Wasser_7c/Core 5c-19; die vorhandene Repo-Struktur mit ../libs/three.module.min.js und ../libs/apriltag.js sowie Comlink wird vorausgesetzt. Alle vier Würfel liegen gemeinsam im lokalen Bezugssystem des Markers. Die Simulation läuft unabhängig von der Markerpose. Die historische Testliste oben bezieht sich auf die Standalone-Version; ein reales Kamera-/Marker- und WebGL-Endgerät wurde bei der AR-Portierung nicht getestet.
+
+AR-Regressionstest: 81 Temperaturstufen (Erwärmung und Rückkühlung), je 12 Integrationsschritte; 80 Moleküle, endliche Koordinaten und Quaternionen, alle Konvexhüllen innerhalb der Würfel; 306 Dipol-Dipol- und 447 H-Brücken-Kontakte auf gültige Abstände geprüft. Alle drei ES-Module und Bootstrap syntaktisch gültig. DOM-IDs vollständig. Trackingfunktionen einschließlich Kamerakonfiguration per Textvergleich identisch mit Wasser_7c. Die echten Repo-Bibliotheken waren in der Testumgebung nicht vorhanden; daher kein vollständiger AR-Browsertest.
+Installation: Ordner als siedetemperatur (oder GeoChemAR_siedetemperatur_1a) neben den bisherigen Anwendungen und dem bestehenden libs-Ordner ablegen, über HTTPS öffnen.
