@@ -1,0 +1,146 @@
+{
+  "WATER": {
+    "formula": "H2O",
+    "atoms": 3,
+    "bonds": 2,
+    "double_bonds": 0,
+    "net_charge": 0.0,
+    "vertices": 1616,
+    "triangles": 3228,
+    "edge_manifold": true,
+    "bounds_A": [
+      3.9170000553131104,
+      3.2660000324249268,
+      2.9719998836517334
+    ],
+    "esp_range": [
+      -0.1994387996610391,
+      0.13688985151489064
+    ],
+    "MMFF_converged": true,
+    "bond_lengths_A": [
+      0.9579999999999999,
+      0.9579999999999999
+    ]
+  },
+  "ETHANOL": {
+    "formula": "C2H6O",
+    "atoms": 9,
+    "bonds": 8,
+    "double_bonds": 0,
+    "net_charge": 0.0,
+    "vertices": 3664,
+    "triangles": 7324,
+    "edge_manifold": true,
+    "bounds_A": [
+      5.954999923706055,
+      4.659999847412109,
+      4.239999771118164
+    ],
+    "esp_range": [
+      -0.1786453102094352,
+      0.11921865271693535
+    ],
+    "MMFF_converged": true,
+    "bond_lengths_A": [
+      0.9724210405832279,
+      1.5146037883056753
+    ]
+  },
+  "GLYCEROL": {
+    "formula": "C3H8O3",
+    "atoms": 14,
+    "bonds": 13,
+    "double_bonds": 0,
+    "net_charge": 0.0,
+    "vertices": 5238,
+    "triangles": 10472,
+    "edge_manifold": true,
+    "bounds_A": [
+      7.808000087738037,
+      5.818999767303467,
+      5.099999904632568
+    ],
+    "esp_range": [
+      -0.18744729802155863,
+      0.14943191133999636
+    ],
+    "MMFF_converged": true,
+    "bond_lengths_A": [
+      0.9743687507752649,
+      1.530875987817866
+    ]
+  },
+  "HEXANE": {
+    "formula": "C6H14",
+    "atoms": 20,
+    "bonds": 19,
+    "double_bonds": 0,
+    "net_charge": 0.0,
+    "vertices": 6956,
+    "triangles": 13908,
+    "edge_manifold": true,
+    "bounds_A": [
+      9.89900016784668,
+      6.0320000648498535,
+      5.214000225067139
+    ],
+    "esp_range": [
+      0.0,
+      0.0
+    ],
+    "MMFF_converged": true,
+    "bond_lengths_A": [
+      1.093844008712129,
+      1.530313415501559
+    ]
+  },
+  "CYCLOHEXANE": {
+    "formula": "C6H12",
+    "atoms": 18,
+    "bonds": 18,
+    "double_bonds": 0,
+    "net_charge": 0.0,
+    "vertices": 5994,
+    "triangles": 11984,
+    "edge_manifold": true,
+    "bounds_A": [
+      7.320000171661377,
+      7.110000133514404,
+      5.059000015258789
+    ],
+    "esp_range": [
+      0.0,
+      0.0
+    ],
+    "MMFF_converged": true,
+    "bond_lengths_A": [
+      1.0957989655218139,
+      1.5263369183708155
+    ]
+  },
+  "OIL": {
+    "formula": "C57H104O6",
+    "atoms": 167,
+    "bonds": 166,
+    "double_bonds": 6,
+    "net_charge": 0.0,
+    "vertices": 29279,
+    "triangles": 58602,
+    "edge_manifold": true,
+    "bounds_A": [
+      21.52899932861328,
+      17.18600082397461,
+      11.920000076293945
+    ],
+    "esp_range": [
+      -0.17223094387645682,
+      0.07606731712024119
+    ],
+    "MMFF_converged": true,
+    "bond_lengths_A": [
+      1.089135543677683,
+      1.5373391420820492
+    ]
+  }
+}
