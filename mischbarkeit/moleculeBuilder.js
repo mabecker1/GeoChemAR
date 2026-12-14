@@ -53,7 +53,7 @@ function createMolecule(key){
  for(const [radius,transforms] of [[.0020,single],[.00155,double]])if(transforms.length)model.add(instance(new THREE.CylinderGeometry(radius,radius,1,32,1,false),new THREE.MeshStandardMaterial({color:0xb8bec7,roughness:.65,metalness:0}),transforms));
  const pos=new Float32Array(bytes(raw.positionsB64).buffer);for(let i=0;i<pos.length;i++)pos[i]*=A;
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(bytes(raw.colorsB64),3,true));geo.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(raw.indicesB64).buffer),1));geo.computeVertexNormals();geo.computeBoundingBox();
- const surface=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,transparent:true,opacity:.40,shininess:40,specular:0x444444,side:THREE.FrontSide,depthWrite:false}));surface.renderOrder=3;
+ const surface=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,transparent:true,opacity:.78,shininess:40,specular:0x444444,side:THREE.FrontSide,depthWrite:false}));surface.renderOrder=3;
  const center=geo.boundingBox.getCenter(v());model.position.sub(center);surface.position.sub(center);root.add(model,surface);
  root.userData={surface,model,width:geo.boundingBox.max.x-geo.boundingBox.min.x,height:geo.boundingBox.max.y-geo.boundingBox.min.y};return root;
 }
