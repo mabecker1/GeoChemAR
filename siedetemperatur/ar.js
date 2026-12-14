@@ -4,7 +4,7 @@ import * as Comlink from "https://unpkg.com/comlink/dist/esm/comlink.mjs";
 import { createSiedeView } from "./siedeRenderer.js";
 import { boxes, getTemperature, setTemperature, stepBox, contacts } from "./simulation.js";
 
-const VERSION="Siedetemperatur-1a / Core 5c-19";
+const VERSION="Siedetemperatur-1b / Core 5c-19";
 const WIDTH=640, HEIGHT=480;
 const TAG_SIZE=0.0395, CUBE_SIZE=0.045, HALF_CUBE=CUBE_SIZE/2;
 const MAX_PREDICTION_TIME_MS=240, MAX_HOLD_TIME_MS=450;
@@ -277,6 +277,16 @@ trackedCubeRoot.add(contentRoot);
 trackedCubeRoot.visible=false;
 scene.add(trackedCubeRoot);
 const view=createSiedeView(contentRoot, boxes);
+// Calibrate once against the first rendered marker pose: the row starts horizontal,
+// with +Y up on the screen and a slight view of the top faces. Afterwards the
+// offset remains rigidly attached to the marker, including after tracking gaps.
+let siedeInitialPoseSet=false;
+const siedeInitialViewQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),12*Math.PI/180);
+function calibrateSiedeInitialPose(){
+  if(siedeInitialPoseSet||!trackedCubeRoot.visible)return;
+  contentRoot.quaternion.copy(trackedCubeRoot.quaternion).invert().multiply(siedeInitialViewQ).normalize();
+  siedeInitialPoseSet=true;
+}
 const minus=document.getElementById('minus'),plus=document.getElementById('plus'),temperatureEl=document.getElementById('temperature');
 function updateTemperatureUI(){const t=getTemperature();temperatureEl.textContent=(t<0?'−'+(-t):t)+' °C';minus.disabled=t<=-200;plus.disabled=t>=200;}
 function changeTemperature(delta){setTemperature(getTemperature()+delta);for(const b of boxes)b.links=contacts(b);updateTemperatureUI();}
@@ -2096,7 +2106,7 @@ function updateStatus(now){
     `\nBusy übersprungen: ${skippedBecauseBusy}`+
     `\nVideo-Frames verpasst: ${skippedPresentedFrames}`;
 }
-function animate(now){requestAnimationFrame(animate);updateRenderedPose(now);updateSiedeSystem(now);updateStatus(now);renderer.render(scene,camera);}
+function animate(now){requestAnimationFrame(animate);updateRenderedPose(now);calibrateSiedeInitialPose();updateSiedeSystem(now);updateStatus(now);renderer.render(scene,camera);}
 function showError(e){console.error(e);errorBox.style.display="block";errorBox.textContent="FEHLER:\n"+(e?.stack||String(e));}
 async function start(){try{status.textContent="Kamera wird gestartet …";await startCamera();requestAnimationFrame(animate);status.textContent="AprilTag wird geladen …";await initializeAprilTag();startVideoProcessing();}catch(e){showError(e);}}
 start();
