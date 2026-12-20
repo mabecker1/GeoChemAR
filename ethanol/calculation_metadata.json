@@ -1,0 +1,71 @@
+{
+  "HEPTANE": {
+    "formula": "C7H16",
+    "atom_count": 23,
+    "bond_count": 22,
+    "net_charge": 0,
+    "vertex_count": 9518,
+    "triangle_count": 19032,
+    "closed_manifold": true,
+    "bounds_A": [
+      11.579,
+      5.049,
+      4.244
+    ],
+    "volume_A3": 149.34,
+    "bond_lengths_A": [
+      1.095,
+      1.53
+    ],
+    "esp_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "ETHANOL": {
+    "formula": "C2H6O",
+    "atom_count": 9,
+    "bond_count": 8,
+    "net_charge": 0.0,
+    "vertex_count": 4730,
+    "triangle_count": 9456,
+    "closed_manifold": true,
+    "bounds_A": [
+      5.422,
+      5.247,
+      5.487
+    ],
+    "volume_A3": 59.61,
+    "bond_lengths_A": [
+      0.97242,
+      1.5146
+    ],
+    "esp_range": [
+      -0.17936,
+      0.11922
+    ]
+  },
+  "WATER": {
+    "formula": "H2O",
+    "atom_count": 3,
+    "bond_count": 2,
+    "net_charge": 0.0,
+    "vertex_count": 2040,
+    "triangle_count": 4076,
+    "closed_manifold": true,
+    "bounds_A": [
+      3.924,
+      3.255,
+      2.958
+    ],
+    "volume_A3": 19.53,
+    "bond_lengths_A": [
+      0.958,
+      0.958
+    ],
+    "esp_range": [
+      -0.19889,
+      0.13603
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+GeoChemAR – ethanol 1a
+Installation:
+Den Ordner "ethanol" in das vorhandene GeoChemAR-Projekt neben "libs"
+kopieren. Die Datei ethanol/index.html per HTTPS öffnen.
+Bei bereits vorhandenem ethanol-Ordner reicht der Austausch der index.html.
+Vorhandene Bibliotheken: ../libs/three.module.min.js, ../libs/apriltag.js;
+Comlink wie in der bisherigen GeoChemAR-Anwendung über unpkg.
+Das Tracking des Markerwürfels (4,5 cm; AprilTag-IDs 0–5) stammt unverändert
+aus dem funktionalen Tracking-Kern der Anwendung mischbarkeit_1b.
+Die Moleküloberflächen sind in index.html eingebettet; keine zusätzlichen
+Molekül-Dateien müssen auf dem Webserver installiert werden.
+
+Darstellung:
+Heptan (C7H16), Ethanol (C2H6O) und Wasser (H2O) sind starr an derselben
+Würfelpose fixiert, im gemeinsamen Größenmaßstab. Heptan links, Ethanol
+mittig und etwas tiefer, Wasser rechts. Drei opake Flächen; keine Pfeile,
+Bindungsstäbe, Wechselwirkungslinien oder weitere Bedienelemente.
+Stoffnamen und Farbskala sind die einzigen Unterrichts-Beschriftungen.
+Es wird keine Moleküldynamik simuliert.
+
+Berechnungsverfahren:
+Heptan: idealisierte gestreckte all-trans-Konformation (C-C 1,53 Å,
+C-C-C 112°, C-H 1,095 Å; räumlich tetraedernah angeordnete H-Atome).
+Ethanol: bereits berechnete MMFF94-Geometrie der GeoChemAR-App mischbarkeit,
+räumlich neu ausgerichtet. H2O: 0,958 Å und 104,5° (EPA1-Geometrie).
+Alle drei Oberflächen wurden erneut aus den Geometrien und normierten,
+Slater-artigen atomaren Elektronendichten berechnet. Die Summe der Dichten
+wurde im Raster 0,16 Å ausgewertet und die Isofläche bei 0,024 e/Å³
+extrahiert (VTK Flying Edges). Die Farben kodieren das angenäherte
+elektrostatische Potential aus den Punktladungen, nicht die Dichte selbst,
+denn diese ist auf einer Isofläche konstant. Heptan erhält in der
+didaktischen Näherung elektrostatisch neutrale Atome (grün).
+Die gemeinsame Farbskala verwendet eine neutrale Zone um Potential null.
+Die Darstellung ist eine berechnete promolekulare Näherung, keine
+quantenchemische DFT- oder ab-initio-Elektronendichtesimulation.
+
+Prüfung:
+Die drei Moleküle wurden auf Summenformel, Valenz, Ladungsneutralität,
+Bindungslängen, Indexgrenzen, positiven eingeschlossenen Mesh-Rauminhalt,
+geschlossene Dreieckskanten und genau eine zusammenhängende Komponente
+geprüft. Statische Frontansicht visuell kontrolliert, JavaScript mit Node
+auf Syntax geprüft. Trackingfunktionen mit der Vorlage verglichen.
+Eine Liveprüfung mit dem realen AprilTag-Würfel und den lokalen
+GeoChemAR-Bibliotheken ist in dieser Umgebung nicht möglich.
