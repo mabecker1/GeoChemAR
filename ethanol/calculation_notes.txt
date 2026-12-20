@@ -1,4 +1,4 @@
-GeoChemAR – ethanol 1a
+GeoChemAR – ethanol 1b
 Installation:
 Den Ordner "ethanol" in das vorhandene GeoChemAR-Projekt neben "libs"
 kopieren. Die Datei ethanol/index.html per HTTPS öffnen.
@@ -13,8 +13,12 @@ Molekül-Dateien müssen auf dem Webserver installiert werden.
 Darstellung:
 Heptan (C7H16), Ethanol (C2H6O) und Wasser (H2O) sind starr an derselben
 Würfelpose fixiert, im gemeinsamen Größenmaßstab. Heptan links, Ethanol
-mittig und etwas tiefer, Wasser rechts. Drei opake Flächen; keine Pfeile,
-Bindungsstäbe, Wechselwirkungslinien oder weitere Bedienelemente.
+mittig und etwas tiefer, Wasser rechts. Drei semitransparente Flächen (58 % Deckkraft) mit Ball-and-Stick-Modellen
+der vorhandenen berechneten Geometrien in üblicher CPK-Farbgebung.
+Heptan und Ethanol sind in der Startansicht leicht um ihre Gruppenachsen
+gedreht, damit möglichst wenige H-Atome einander verdecken. Oberflächen
+und Ball-and-Stick-Modelle werden gemeinsam gedreht.
+Keine Pfeile, Wechselwirkungslinien oder weitere Bedienelemente.
 Stoffnamen und Farbskala sind die einzigen Unterrichts-Beschriftungen.
 Es wird keine Moleküldynamik simuliert.
 
@@ -38,7 +42,7 @@ Prüfung:
 Die drei Moleküle wurden auf Summenformel, Valenz, Ladungsneutralität,
 Bindungslängen, Indexgrenzen, positiven eingeschlossenen Mesh-Rauminhalt,
 geschlossene Dreieckskanten und genau eine zusammenhängende Komponente
-geprüft. Statische Frontansicht visuell kontrolliert, JavaScript mit Node
+geprüft. Statische Frontansicht der aktualisierten Modelle visuell kontrolliert, JavaScript mit Node
 auf Syntax geprüft. Trackingfunktionen mit der Vorlage verglichen.
 Eine Liveprüfung mit dem realen AprilTag-Würfel und den lokalen
 GeoChemAR-Bibliotheken ist in dieser Umgebung nicht möglich.
